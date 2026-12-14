@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JalurCuan: Perencana Target Menabung</title>
+<style>
+:root{--bg:#fff4e3;--surf:#fffdf8;--ink:#3d2b1f;--mute:#8c6e5a;--line:#f0d9bc;--acc:#e0623a;--amb:#4f9a6b;--hi:#ffe6c8;--bad:#c0392b;--sh:0 6px 18px rgba(160,100,40,.12)}
+@media (prefers-color-scheme:dark){:root{--bg:#231913;--surf:#2f221a;--ink:#fbeedd;--mute:#c4a68c;--line:#4a3628;--acc:#ff8c5f;--amb:#7fd1a0;--hi:#46301f;--bad:#ff9a8a;--sh:0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(circle at 12% 0,var(--hi) 0,transparent 38%),radial-gradient(circle at 100% 30%,var(--hi) 0,transparent 30%);color:var(--ink);font:16.5px/1.65 ui-rounded,"Trebuchet MS","Segoe UI",system-ui,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:28px 16px 70px}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);line-height:1.05;margin:.1em 0 .2em;color:var(--acc);letter-spacing:-.5px}
+h2{font-size:1.2rem;margin:0 0 10px}
+.hero{font-size:1.1rem;color:var(--mute);max-width:62ch}
+.pill{display:inline-block;background:var(--hi);color:var(--acc);font-weight:700;font-size:.85rem;border-radius:999px;padding:3px 14px}
+.box{background:var(--surf);border:2px solid var(--line);border-radius:22px;padding:20px;margin:16px 0;box-shadow:var(--sh)}
+.tip{color:var(--mute);font-size:.93rem}.err{color:var(--bad);font-weight:700}
+.wrap{overflow-x:auto}
+table{border-collapse:separate;border-spacing:0;font-variant-numeric:tabular-nums;text-align:center}
+th,td{border-bottom:1px solid var(--line);padding:6px 10px}
+th{color:var(--mute);font-weight:700;font-size:.9rem}td.on{background:var(--hi);font-weight:800;border-radius:8px}
+tr:hover td{background:color-mix(in srgb,var(--hi) 55%,transparent)}
+input,select{font:inherit;padding:7px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink)}
+input[type=number]{width:135px}input[type=text]{width:215px}
+input:focus,select:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 22%,transparent)}
+button{font:inherit;font-weight:700;border:2px solid var(--line);background:var(--surf);color:var(--ink);border-radius:999px;padding:7px 18px;cursor:pointer;margin:8px 8px 0 0;transition:transform .15s,background .15s}
+button:hover,button:focus-visible{background:var(--hi);outline:none;transform:translateY(-2px)}
+#add{background:var(--acc);border-color:var(--acc);color:#fff}#add:hover{background:var(--acc);filter:brightness(1.08)}
+.sel{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:12px}.sel label{font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:16px}.two>.box{margin:0}
+.card{border-left:10px solid var(--acc)}.card.s{border-left-color:var(--amb)}
+.big{font-size:2.1rem;font-weight:800;line-height:1.2;color:var(--acc)}.card.s .big{color:var(--amb)}
+ol,ul{padding-left:22px;margin:.5em 0}li{margin:.35em 0}
+svg{display:block}.e{fill:none;stroke:var(--mute);stroke-width:1.6;opacity:.6}.e.f{stroke:var(--acc);stroke-width:4;opacity:1}.e.s{stroke:var(--amb);stroke-width:4;stroke-dasharray:8 5;opacity:1}
+svg text{fill:var(--ink);font-size:12px;text-anchor:middle;paint-order:stroke;stroke:var(--surf);stroke-width:4px}
+.lg i{display:inline-block;width:28px;height:0;border-top:5px solid var(--acc);vertical-align:middle;margin-right:5px;border-radius:3px}.lg i.s{border-top:5px dashed var(--amb);margin-left:16px}
+</style>
+</head>
+<body>
+<main>
+<span class="pill">💸 Perencana target menabung</span>
+<h1>JalurCuan 🐷</h1>
+<p class="hero">Lagi pengin beli sesuatu tapi dompet masih tipis? Yuk cari jalur nabung tercepatmu. Atur cara-cara nabungmu, pilih target, lalu lihat berapa minggu yang dibutuhkan.</p>
+
+<div class="box"><h2>1. Atur rencana nabungmu ✏️</h2>
+ <div class="sel"><label>Tabungan sekarang <select id="st"></select></label><label>Target <select id="tg"></select></label></div>
+ <div class="wrap"><table id="rt"></table></div>
+ <button id="add">+ Tambah cara nabung</button><button id="rst">Kembalikan contoh</button>
+ <p class="tip">Contoh: baris "0 → 1.500.000 lewat kerja sampingan 300.000/minggu" artinya kamu bisa naik dari tabungan Rp0 ke Rp1,5 juta dengan cara itu. Lamanya dihitung otomatis: selisih ÷ setoran per minggu, dibulatkan ke atas. Pilihan jumlah tabungan di atas diambil dari angka-angka di tabel.</p></div>
+<div id="out"></div>
+
+</main>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const R=n=>"Rp"+new Intl.NumberFormat("id-ID").format(n);
+const sh=n=>n>=1e6?(+(n/1e6).toFixed(2)+"").replace(".",",")+"jt":n>=1e3?(n/1e3)+"rb":""+n;
+const DEF=()=>[[0,1.5e6,"Sisihkan uang jajan",1e5],[0,3e6,"Kerja sampingan",3e5],[0,1.5e6,"Jual barang bekas",75e4],[1.5e6,3e6,"Sisihkan uang jajan",1e5],[1.5e6,3e6,"Hemat makan dan transport",2e5],[1.5e6,4.5e6,"Kerja sampingan",3e5],[3e6,4.5e6,"Sisihkan uang jajan",1e5],[3e6,4.5e6,"Hemat makan dan transport",2e5],[3e6,6e6,"Kerja sampingan",3e5],[4.5e6,6e6,"Sisihkan uang jajan",1e5],[4.5e6,6e6,"Bonus atau THR",5e5]].map(([a,b,n,r])=>({a,b,n,r}));
+let rows=DEF();
+function table(){
+ $("rt").innerHTML="<tr><th>Dari (Rp)</th><th>Ke (Rp)</th><th>Cara menabung</th><th>Setoran/minggu (Rp)</th><th>Lama</th><th></th></tr>"+
+ rows.map((r,i)=>`<tr><td><input type="number" step="50000" min="0" data-i="${i}" data-f="a" value="${r.a}"></td><td><input type="number" step="50000" min="0" data-i="${i}" data-f="b" value="${r.b}"></td><td><input type="text" data-i="${i}" data-f="n" value="${esc(r.n)}"></td><td><input type="number" step="10000" min="1" data-i="${i}" data-f="r" value="${r.r}"></td><td id="w${i}"></td><td><button data-del="${i}" style="margin:0">Hapus</button></td></tr>`).join("");
+}
+$("rt").addEventListener("input",e=>{const t=e.target;if(t.dataset.i==null)return;rows[t.dataset.i][t.dataset.f]=t.dataset.f=="n"?t.value:+t.value;calc()});
+$("rt").addEventListener("click",e=>{const d=e.target.dataset.del;if(d==null)return;rows.splice(d,1);table();calc()});
+$("add").onclick=()=>{rows.push({a:0,b:1e6,n:"Cara baru",r:1e5});table();calc()};
+$("rst").onclick=()=>{rows=DEF();table();calc()};
+$("st").onchange=$("tg").onchange=()=>calc();
+/* cari jalur tercepat */
+function sp(N,E,s,t,wf){const d=N.map(()=>Infinity),pv=N.map(()=>null),dn=N.map(()=>false);d[s]=0;
+ for(;;){let u=-1;N.forEach((_,i)=>{if(!dn[i]&&d[i]<Infinity&&(u<0||d[i]<d[u]))u=i});if(u<0)break;dn[u]=true;
+  E.forEach((e,k)=>{if(e.u==u){const nd=d[u]+wf(e);if(nd<d[e.v]){d[e.v]=nd;pv[e.v]=k}}})}
+ if(d[t]==Infinity)return null;const p=[];for(let v=t;v!=s;){const k=pv[v];p.unshift(k);v=E[k].u}return p}
+function calc(){
+ const ok=rows.map(r=>isFinite(r.a)&&isFinite(r.b)&&isFinite(r.r)&&r.a>=0&&r.b>r.a&&r.r>0);
+ rows.forEach((r,i)=>{const c=$("w"+i);if(c){c.textContent=ok[i]?Math.ceil((r.b-r.a)/r.r)+" mgg":"tidak valid";c.className=ok[i]?"":"err"}});
+ const V=rows.filter((_,i)=>ok[i]),N=[...new Set(V.flatMap(r=>[r.a,r.b]))].sort((x,y)=>x-y);
+ if(N.length<2){$("out").innerHTML='<div class="box"><p class="err">Isi minimal satu cara nabung yang valid (angka Ke harus lebih besar dari Dari).</p></div>';return}
+ const ps=+$("st").value,pt=+$("tg").value,opt=x=>N.map(n=>`<option value="${n}">${R(n)}</option>`).join("");
+ $("st").innerHTML=opt();$("tg").innerHTML=opt();
+ $("st").value=N.includes(ps)?ps:N[0];$("tg").value=N.includes(pt)?pt:N[N.length-1];
+ const ix=new Map(N.map((x,i)=>[x,i])),s=ix.get(+$("st").value),t=ix.get(+$("tg").value);
+ if(s>=t){$("out").innerHTML='<div class="box"><p class="err">Tabungan sekarang harus lebih kecil dari target.</p></div>';return}
+ const E=V.map(r=>({u:ix.get(r.a),v:ix.get(r.b),w:Math.ceil((r.b-r.a)/r.r),n:r.n,r:r.r}));
+ const fast=sp(N,E,s,t,e=>e.w),few=sp(N,E,s,t,e=>1+e.w/1e5);
+ let h="";
+ if(!fast){
+  const seen=new Set([s]),q=[s];while(q.length){const u=q.shift();E.forEach(e=>{if(e.u==u&&!seen.has(e.v)){seen.add(e.v);q.push(e.v)}})}
+  h=`<div class="box"><p class="err">Target belum bisa dicapai dari ${R(N[s])}. Jumlah yang masih bisa dicapai: ${[...seen].map(i=>R(N[i])).join(", ")}. Tambahkan cara nabung yang menyambung ke ${R(N[t])}.</p></div>`+
+  `<div class="box"><h2>Peta jalur nabung 🗺️</h2><div class="wrap">${draw(N,E,s,t,new Set(),new Set())}</div></div>`;
+  $("out").innerHTML=h;return}
+ const tw=p=>p.reduce((a,k)=>a+E[k].w,0),dt=w=>{const d=new Date();d.setDate(d.getDate()+w*7);return d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})};
+ const card=(ttl,p,c)=>{const w=tw(p);return `<div class="box card ${c}"><h2>${ttl}</h2><div class="big">${w} minggu</div><div class="tip">±${(w/4.345).toFixed(1)} bulan, ${p.length} langkah. Perkiraan tercapai ${dt(w)}.</div><ol>`+
+  p.map(k=>`<li>${R(N[E[k].u])} → ${R(N[E[k].v])} lewat <b>${esc(E[k].n)}</b> (${R(E[k].r)}/mgg, ${E[k].w} mgg)</li>`).join("")+"</ol></div>"};
+ h=`<div class="two">${card("🚀 Paling cepat",fast,"")}${card("🐢 Paling santai (langkah paling sedikit)",few,"s")}</div>`;
+ h+=`<div class="box"><h2>2. Peta jalur nabung 🗺️</h2><div class="lg tip"><i></i>jalur tercepat<i class="s"></i>jalur langkah tersedikit</div><div class="wrap">${draw(N,E,s,t,new Set(fast),new Set(few))}</div></div>`;
+ const adj=N.map(()=>[]);E.forEach((e,k)=>adj[e.u].push(k));const all=[];
+ (function f(u,p,w){if(all.length>5000)return;if(u==t){all.push({p:[...p],w});return}adj[u].forEach(k=>{if(E[k].v<=t){p.push(k);f(E[k].v,p,w+E[k].w);p.pop()}})})(s,[],0);
+ all.sort((a,b)=>a.w-b.w);
+ h+=`<div class="box"><h2>3. Semua jalur yang mungkin 🛤️</h2><p class="tip">Ada ${all.length>5000?"lebih dari 5000":all.length} jalur berbeda dari ${R(N[s])} ke ${R(N[t])}. Lima tercepat:</p><ol>`+
+  all.slice(0,5).map(a=>`<li><b>${a.w} mgg</b>: ${R(N[s])}`+a.p.map(k=>` →(${esc(E[k].n)}, ${E[k].w})→ ${sh(N[E[k].v])}`).join("")+"</li>").join("")+"</ol></div>";
+ $("out").innerHTML=h}
+function draw(N,E,s,t,fs,ss){
+ const gap=120,pad=56,cnt={},hs=E.map(e=>{const key=e.u+"-"+e.v,i=cnt[key]||0;cnt[key]=i+1;return 28+(e.v-e.u)*30+i*20});
+ const mh=Math.max(...hs),base=mh+40,H=base+60,W=pad*2+(N.length-1)*gap,x=i=>pad+i*gap;
+ let o=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Peta jalur menabung"><defs>`+
+ [["g","var(--mute)"],["f","var(--acc)"],["s","var(--amb)"]].map(([id,c])=>`<marker id="m${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="${c}"/></marker>`).join("")+"</defs>";
+ const order=E.map((e,k)=>k).sort((a,b)=>(ss.has(a)|0)+(fs.has(a)|0)*2-((ss.has(b)|0)+(fs.has(b)|0)*2));
+ order.forEach(k=>{const e=E[k],c=fs.has(k)?"f":ss.has(k)?"s":"",y=base-16,m=(x(e.u)+x(e.v))/2;
+  o+=`<path class="e ${c}" d="M${x(e.u)} ${y} Q${m} ${y-2*hs[k]} ${x(e.v)} ${y}" marker-end="url(#m${c||"g"})"/><text x="${m}" y="${y-hs[k]-4}">${e.w} mgg</text>`});
+ N.forEach((n,i)=>{o+=`<circle cx="${x(i)}" cy="${base}" r="16" fill="${i==s?"var(--amb)":i==t?"var(--acc)":"var(--surf)"}" stroke="var(--ink)" stroke-width="2"/><text x="${x(i)}" y="${base+36}" style="font-size:13px;font-weight:600">${sh(n)}</text>`});
+ return o+"</svg>"}
+table();calc();
+</script>
+</body>
+</html>
