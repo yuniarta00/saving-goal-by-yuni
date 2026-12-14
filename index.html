@@ -247,7 +247,13 @@ Nama Impian
 
 <label>
 Tabungan Awal (Rp)
-<select id="st"></select>
+<input
+ type="number"
+ id="st"
+ min="0"
+ step="1000"
+ value="0"
+ placeholder="Masukkan tabungan awal">
 </label>
 
 <label>
@@ -264,8 +270,8 @@ Target Menabung (Rp)
 </div>
 
 <p class="tip">
-Tuliskan nama impian sesuai keinginanmu.
-Target nominal juga dapat diubah secara manual.
+Masukkan nama impian, jumlah tabungan yang sudah dimiliki,
+dan target nominal yang ingin dicapai.
 </p>
 
 </div>
@@ -309,13 +315,6 @@ const $ = id => document.getElementById(id);
 const R = n => "Rp" +
  new Intl.NumberFormat("id-ID").format(n);
 
-const sh = n =>
- n >= 1e6
- ? (n/1e6).toFixed(2).replace(".",",")+" jt"
- : n >= 1e3
- ? (n/1e3).toFixed(0)+" rb"
- : String(n);
-
 const esc = s => String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;",
  "<":"&lt;",
@@ -341,7 +340,6 @@ const DEF = () => [
 ].map(([a,b,n,r])=>({a,b,n,r}));
 
 let rows = DEF();
-let selectedStart = 0;
 
 
 /* MEMBUAT TABEL */
@@ -437,9 +435,9 @@ $("add").onclick = ()=>{
 $("rst").onclick = ()=>{
 
  rows = DEF();
- selectedStart = 0;
 
  $("namaImpian").value = "Laptop Impian";
+ $("st").value = 0;
  $("tg").value = 2750000;
 
  table();
@@ -449,14 +447,7 @@ $("rst").onclick = ()=>{
 
 $("namaImpian").addEventListener("input",calc);
 $("tg").addEventListener("input",calc);
-
-$("st").onchange = ()=>{
-
- selectedStart = +$("st").value;
-
- calc();
-
-};
+$("st").addEventListener("input",calc);
 
 
 /* MEMBENTUK DATA MENABUNG */
@@ -582,16 +573,26 @@ function findBest(V,E,start,target,mode) {
 
 function calc() {
 
- const target = +$("tg").value;
+ const target = Number($("tg").value);
+ const start = Number($("st").value);
 
  const namaImpian = $("namaImpian").value.trim()
   || "Impian Saya";
 
- if(!Number.isFinite(target) || target <= 0) {
+ if(
+  !Number.isFinite(target) ||
+  target <= 0 ||
+  !Number.isFinite(start) ||
+  start < 0 ||
+  start >= target
+ ) {
 
   $("out").innerHTML = `
   <div class="box">
-   <p class="err">Masukkan target menabung yang valid.</p>
+   <p class="err">
+   Tabungan awal harus minimal Rp0 dan lebih kecil
+   dari target. Target harus lebih dari Rp0.
+   </p>
   </div>`;
 
   return;
@@ -618,31 +619,6 @@ function calc() {
 
  });
 
- const starts = V.filter(v=>v<target);
-
- if(starts.length===0) {
-
-  $("out").innerHTML = `
-  <div class="box">
-   <p class="err">Belum ada tabungan awal yang valid.</p>
-  </div>`;
-
-  return;
-
- }
-
- if(!starts.includes(selectedStart)) {
-  selectedStart = starts[0];
- }
-
- $("st").innerHTML = starts.map(v=>`
-  <option value="${v}">${R(v)}</option>
- `).join("");
-
- $("st").value = selectedStart;
-
- const start = selectedStart;
-
  const fastResult = findBest(V,E,start,target,"fast");
  const fewResult = findBest(V,E,start,target,"few");
 
@@ -659,13 +635,16 @@ function calc() {
 
    <h2>${R(target)}</h2>
 
+   <p><b>Tabungan awal:</b> ${R(start)}</p>
+
    <p class="err">
    Belum ditemukan cara menabung yang dapat
    menghubungkan tabungan awal dengan target.
    </p>
 
    <p class="tip">
-   Silakan tambahkan atau ubah cara menabung.
+   Silakan tambahkan atau ubah cara menabung
+   agar target dapat dicapai.
    </p>
 
   </div>`;
@@ -746,6 +725,7 @@ function calc() {
 
   <p><b>Tabungan awal:</b> ${R(start)}</p>
   <p><b>Target tabungan:</b> ${R(target)}</p>
+  <p><b>Sisa target:</b> ${R(target-start)}</p>
   <p><b>Perkiraan waktu:</b> ${weeks} minggu</p>
   <p><b>Perkiraan tanggal tercapai:</b> ${dateText}</p>
 
@@ -809,7 +789,6 @@ function calc() {
   </p>
 
  </div>`;
-
 
  $("out").innerHTML = html;
 
