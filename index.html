@@ -7,7 +7,7 @@
 <title>JalurCuan - Perencana Target Menabung</title>
 
 <style>
-:root{
+:root {
  --bg:#fff4e3;
  --surf:#fffdf8;
  --ink:#3d2b1f;
@@ -20,8 +20,8 @@
  --shadow:0 6px 18px rgba(160,100,40,.12);
 }
 
-@media(prefers-color-scheme:dark){
- :root{
+@media(prefers-color-scheme:dark) {
+ :root {
   --bg:#231913;
   --surf:#2f221a;
   --ink:#fbeedd;
@@ -35,9 +35,9 @@
  }
 }
 
-*{box-sizing:border-box}
+* { box-sizing:border-box }
 
-body{
+body {
  margin:0;
  background:var(--bg);
  background-image:
@@ -47,29 +47,29 @@ body{
  font:16px/1.65 "Trebuchet MS","Segoe UI",system-ui,sans-serif;
 }
 
-main{
+main {
  max-width:1050px;
  margin:auto;
  padding:28px 16px 70px;
 }
 
-h1{
+h1 {
  font-size:clamp(2.1rem,6vw,3.2rem);
  line-height:1.1;
  margin:.2em 0;
  color:var(--acc);
 }
 
-h2{font-size:1.2rem;margin:0 0 12px}
-h3{font-size:1rem;margin:0 0 8px}
+h2 { font-size:1.2rem; margin:0 0 12px }
+h3 { font-size:1rem; margin:0 0 8px }
 
-.hero{
+.hero {
  color:var(--mute);
  font-size:1.08rem;
  max-width:65ch;
 }
 
-.pill{
+.pill {
  display:inline-block;
  background:var(--hi);
  color:var(--acc);
@@ -79,7 +79,7 @@ h3{font-size:1rem;margin:0 0 8px}
  font-weight:700;
 }
 
-.box{
+.box {
  background:var(--surf);
  border:2px solid var(--line);
  border-radius:20px;
@@ -88,10 +88,10 @@ h3{font-size:1rem;margin:0 0 8px}
  box-shadow:var(--shadow);
 }
 
-.tip{font-size:.9rem;color:var(--mute)}
-.err{color:var(--bad);font-weight:700}
+.tip { font-size:.9rem; color:var(--mute) }
+.err { color:var(--bad); font-weight:700 }
 
-input,select{
+input,select {
  font:inherit;
  padding:8px 11px;
  border:2px solid var(--line);
@@ -102,13 +102,13 @@ input,select{
  width:100%;
 }
 
-input:focus,select:focus{
+input:focus,select:focus {
  outline:none;
  border-color:var(--acc);
  box-shadow:0 0 0 3px var(--hi);
 }
 
-button{
+button {
  font:inherit;
  font-weight:700;
  border:2px solid var(--line);
@@ -120,157 +120,79 @@ button{
  margin:8px 6px 0 0;
 }
 
-button:hover{background:var(--hi)}
+button:hover { background:var(--hi) }
 
-#add{
+#add {
  background:var(--acc);
  border-color:var(--acc);
  color:white;
 }
 
-.sel{
+.sel {
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
  gap:15px;
  margin-bottom:18px;
 }
 
-.sel label{
+.sel label {
  display:flex;
  flex-direction:column;
  gap:6px;
  font-weight:700;
 }
 
-.wrap{overflow-x:auto}
+.wrap { overflow-x:auto }
 
-table{
+table {
  border-collapse:collapse;
  width:100%;
  text-align:center;
- min-width:720px;
+ min-width:650px;
 }
 
-th,td{
+th,td {
  border-bottom:1px solid var(--line);
  padding:8px;
 }
 
-th{
+th {
  color:var(--mute);
  font-size:.88rem;
 }
 
-table input{min-width:100px}
+table input { min-width:100px }
 
-.two{
+.two {
  display:grid;
  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
  gap:15px;
 }
 
-.two>.box{margin:0}
+.two>.box { margin:0 }
 
-.card{border-left:9px solid var(--acc)}
-.card.s{border-left-color:var(--amb)}
+.card { border-left:9px solid var(--acc) }
+.card.s { border-left-color:var(--amb) }
 
-.big{
+.big {
  font-size:2.1rem;
  font-weight:800;
  color:var(--acc);
  line-height:1.3;
 }
 
-.card.s .big{color:var(--amb)}
+.card.s .big { color:var(--amb) }
 
-.legend{
- display:flex;
- flex-wrap:wrap;
- gap:18px;
- font-size:.9rem;
- color:var(--mute);
- margin:10px 0;
+.dream { border-left:8px solid var(--acc) }
+
+.dream-name {
+ color:var(--acc);
+ font-size:1.7rem;
+ font-weight:800;
+ overflow-wrap:anywhere;
 }
 
-.legend span{
- display:flex;
- align-items:center;
- gap:6px;
-}
-
-.dot{
- width:12px;
- height:12px;
- border-radius:50%;
- background:var(--amb);
-}
-
-.dot.target{background:var(--acc)}
-
-.line{
- width:30px;
- border-top:4px solid var(--acc);
-}
-
-.line.alt{
- border-top:4px dashed var(--amb);
-}
-
-.graph{
- overflow-x:auto;
- padding:12px 0;
-}
-
-.graph svg{
- display:block;
- max-width:none;
-}
-
-.node{
- fill:var(--surf);
- stroke:var(--ink);
- stroke-width:2;
-}
-
-.node.start{fill:var(--amb)}
-.node.end{fill:var(--acc)}
-
-.node-value{
- fill:var(--ink);
- font-size:12px;
- text-anchor:middle;
-}
-
-.edge{
- fill:none;
- stroke:var(--mute);
- stroke-width:2;
- opacity:.7;
-}
-
-.edge.fast{
- stroke:var(--acc);
- stroke-width:4;
- opacity:1;
-}
-
-.edge.few{
- stroke:var(--amb);
- stroke-width:4;
- stroke-dasharray:8 5;
- opacity:1;
-}
-
-.edge-label{
- fill:var(--ink);
- font-size:12px;
- text-anchor:middle;
- paint-order:stroke;
- stroke:var(--surf);
- stroke-width:5px;
-}
-
-.result-path{
+.result-path {
  padding:12px;
  background:var(--bg);
  border-radius:12px;
@@ -278,27 +200,16 @@ table input{min-width:100px}
  overflow-wrap:anywhere;
 }
 
-.dream{
- border-left:8px solid var(--acc);
-}
-
-.dream-name{
- color:var(--acc);
- font-size:1.7rem;
- font-weight:800;
- overflow-wrap:anywhere;
-}
-
-footer{
+footer {
  text-align:center;
  color:var(--mute);
  font-size:.85rem;
  margin-top:30px;
 }
 
-@media(max-width:600px){
- main{padding:20px 10px 50px}
- .box{padding:14px}
+@media(max-width:600px) {
+ main { padding:20px 10px 50px }
+ .box { padding:14px }
 }
 </style>
 </head>
@@ -306,44 +217,15 @@ footer{
 <body>
 <main>
 
-<span class="pill">💸 Aplikasi Matematika Diskrit</span>
+<span class="pill">💰 Perencana Keuangan</span>
 
 <h1>JalurCuan 🐷</h1>
 
 <p class="hero">
 Punya impian yang ingin diwujudkan?
-Atur target tabunganmu, tentukan cara menabung,
-dan temukan jalur tercepat untuk mencapai impian
-dengan menggunakan Teori Graf dan algoritma Dijkstra.
+Atur target tabunganmu, pilih cara menabung,
+dan temukan cara terbaik untuk mencapai impianmu.
 </p>
-
-
-<!-- PENJELASAN TEORI GRAF -->
-
-<div class="box">
-<h2>📚 Konsep Teori Graf</h2>
-
-<p>
-JalurCuan menggunakan konsep Graf Berarah Berbobot
-(Directed Weighted Graph).
-</p>
-
-<ul>
-<li><b>Vertex (V):</b> Nominal tabungan.</li>
-<li><b>Edge (E):</b> Jalur perpindahan nominal tabungan.</li>
-<li><b>Directed Graph:</b> Sisi memiliki arah dari nominal awal ke nominal tujuan.</li>
-<li><b>Weighted Graph:</b> Setiap sisi memiliki bobot berupa waktu dalam minggu.</li>
-<li><b>Path:</b> Rangkaian vertex yang menghubungkan tabungan awal dengan target.</li>
-<li><b>Shortest Path:</b> Jalur dengan total bobot terkecil.</li>
-<li><b>Dijkstra:</b> Algoritma untuk mencari jalur dengan bobot minimum.</li>
-</ul>
-
-<p class="tip">
-Nominal tabungan menjadi vertex, cara menabung menjadi edge,
-dan lama menabung menjadi bobot.
-</p>
-</div>
-
 
 <!-- INPUT DATA -->
 
@@ -364,7 +246,7 @@ Nama Impian
 </label>
 
 <label>
-Tabungan Awal (Vertex)
+Tabungan Awal (Rp)
 <select id="st"></select>
 </label>
 
@@ -388,64 +270,53 @@ Target nominal juga dapat diubah secara manual.
 
 </div>
 
-
-<!-- TABEL EDGE -->
+<!-- CARA MENABUNG -->
 
 <div class="box">
 
-<h2>2. Atur Cara Menabung (Edge) ✏️</h2>
+<h2>2. Atur Cara Menabung ✏️</h2>
 
 <div class="wrap">
 <table id="rt"></table>
 </div>
 
-<button id="add">+ Tambah Edge</button>
+<button id="add">+ Tambah Cara Menabung</button>
 <button id="rst">Kembalikan Contoh</button>
 
 <p class="tip">
-Setiap baris merupakan sebuah edge atau sisi graf.
-Kolom Dari dan Ke merupakan vertex, sedangkan
-Setoran/Minggu digunakan untuk menghitung bobot edge.
-Bobot dihitung dengan rumus:
-</p>
-
-<p>
-<b>W = ⌈(Vertex Tujuan − Vertex Awal) / Setoran per Minggu⌉</b>
+Atur jumlah tabungan dan setoran setiap minggu
+untuk mengetahui perkiraan waktu mencapai target.
 </p>
 
 </div>
 
-
-<!-- HASIL PERHITUNGAN -->
+<!-- HASIL MENABUNG -->
 
 <div id="out"></div>
 
-
 <footer>
-JalurCuan 🐷 | Penerapan Teori Graf dalam Matematika Diskrit
+JalurCuan 🐷 | Wujudkan Impian dengan Menabung
 </footer>
 
 </main>
 
-
 <script>
 
-/* ======================================
-   1. FUNGSI DASAR DAN DATA AWAL
-====================================== */
+/* DATA DASAR */
 
-const $=id=>document.getElementById(id);
+const $ = id => document.getElementById(id);
 
-const R=n=>"Rp"+new Intl.NumberFormat("id-ID").format(n);
+const R = n => "Rp" +
+ new Intl.NumberFormat("id-ID").format(n);
 
-const sh=n=>
- n>=1e6
- ?(n/1e6).toFixed(2).replace(".",",")+" jt"
- :n>=1e3
- ?(n/1e3).toFixed(0)+" rb"
- :String(n);
+const sh = n =>
+ n >= 1e6
+ ? (n/1e6).toFixed(2).replace(".",",")+" jt"
+ : n >= 1e3
+ ? (n/1e3).toFixed(0)+" rb"
+ : String(n);
 
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({
+const esc = s => String(s).replace(/[&<>"']/g,c=>({
  "&":"&amp;",
  "<":"&lt;",
  ">":"&gt;",
@@ -453,10 +324,9 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({
  "'":"&#39;"
 }[c]));
 
+// Contoh cara menabung
 
-// Contoh data edge awal
-
-const DEF=()=>[
+const DEF = () => [
  [0,1500000,"Sisihkan uang jajan",100000],
  [0,3000000,"Kerja sampingan",300000],
  [0,1500000,"Jual barang bekas",750000],
@@ -470,25 +340,23 @@ const DEF=()=>[
  [4500000,6000000,"Bonus atau THR",500000]
 ].map(([a,b,n,r])=>({a,b,n,r}));
 
-let rows=DEF();
-let selectedStart=0;
+let rows = DEF();
+let selectedStart = 0;
 
 
-/* ======================================
-   2. MEMBUAT TABEL EDGE
-====================================== */
+/* MEMBUAT TABEL */
 
-function table(){
+function table() {
 
- $("rt").innerHTML=`
+ $("rt").innerHTML = `
  <tr>
-  <th>Vertex Awal (Rp)</th>
-  <th>Vertex Tujuan (Rp)</th>
-  <th>Nama Edge</th>
+  <th>Tabungan Awal (Rp)</th>
+  <th>Target Tabungan (Rp)</th>
+  <th>Cara Menabung</th>
   <th>Setoran/Minggu (Rp)</th>
-  <th>Bobot</th>
+  <th>Estimasi</th>
   <th>Aksi</th>
- </tr>`+
+ </tr>` +
 
  rows.map((r,i)=>`
  <tr>
@@ -524,29 +392,26 @@ function table(){
 }
 
 
-/* ======================================
-   3. EVENT TABEL DAN TOMBOL
-====================================== */
+/* EVENT TABEL */
 
 $("rt").addEventListener("input",e=>{
 
- const t=e.target;
+ const t = e.target;
 
- if(t.dataset.i==null)return;
+ if(t.dataset.i == null) return;
 
- rows[+t.dataset.i][t.dataset.f]=
- t.dataset.f==="n"?t.value:+t.value;
+ rows[+t.dataset.i][t.dataset.f] =
+ t.dataset.f === "n" ? t.value : +t.value;
 
  calc();
 
 });
 
-
 $("rt").addEventListener("click",e=>{
 
- const d=e.target.dataset.del;
+ const d = e.target.dataset.del;
 
- if(d==null)return;
+ if(d == null) return;
 
  rows.splice(+d,1);
 
@@ -555,8 +420,7 @@ $("rt").addEventListener("click",e=>{
 
 });
 
-
-$("add").onclick=()=>{
+$("add").onclick = ()=>{
 
  rows.push({
   a:0,
@@ -570,179 +434,55 @@ $("add").onclick=()=>{
 
 };
 
+$("rst").onclick = ()=>{
 
-$("rst").onclick=()=>{
+ rows = DEF();
+ selectedStart = 0;
 
- rows=DEF();
- selectedStart=0;
-
- $("namaImpian").value="Laptop Impian";
- $("tg").value=2750000;
+ $("namaImpian").value = "Laptop Impian";
+ $("tg").value = 2750000;
 
  table();
  calc();
 
 };
 
-
-// Event nama impian
-
 $("namaImpian").addEventListener("input",calc);
-
-
-// Event target custom
-
 $("tg").addEventListener("input",calc);
 
+$("st").onchange = ()=>{
 
-// Event tabungan awal
-
-$("st").onchange=()=>{
-
- selectedStart=+$("st").value;
+ selectedStart = +$("st").value;
 
  calc();
 
 };
 
 
-/* ======================================
-   4. ALGORITMA DIJKSTRA
-====================================== */
+/* MEMBENTUK DATA MENABUNG */
 
-/*
- Dijkstra digunakan untuk mencari jalur
- dengan jumlah bobot minimum.
+function buildData(target) {
 
- V  = kumpulan vertex
- E  = kumpulan edge
- s  = vertex awal
- t  = vertex tujuan
- wf = fungsi bobot
-*/
-
-function dijkstra(V,E,s,t,wf){
-
- const dist=new Map();
- const prev=new Map();
- const visited=new Set();
-
- // Inisialisasi jarak semua vertex
- V.forEach(v=>dist.set(v,Infinity));
-
- // Jarak vertex awal adalah nol
- dist.set(s,0);
-
- while(true){
-
-  let u=null;
-  let best=Infinity;
-
-  // Mencari vertex dengan jarak terkecil
-  V.forEach(v=>{
-
-   if(!visited.has(v)&&dist.get(v)<best){
-
-    best=dist.get(v);
-    u=v;
-
-   }
-
-  });
-
-  if(u===null)break;
-
-  if(u===t)break;
-
-  visited.add(u);
-
-  // Memeriksa edge yang berangkat dari u
-  E.forEach((e,k)=>{
-
-   if(e.u!==u)return;
-
-   if(visited.has(e.v))return;
-
-   const newDist=dist.get(u)+wf(e);
-
-   // Relaksasi edge
-   if(newDist<dist.get(e.v)){
-
-    dist.set(e.v,newDist);
-    prev.set(e.v,k);
-
-   }
-
-  });
-
- }
-
- // Tidak ditemukan jalur
- if(dist.get(t)===Infinity)return null;
-
- // Membentuk kembali jalur terpendek
- const path=[];
- let current=t;
-
- while(current!==s){
-
-  const k=prev.get(current);
-
-  if(k===undefined)return null;
-
-  path.unshift(k);
-  current=E[k].u;
-
- }
-
- return {
-  path,
-  distance:dist.get(t)
- };
-
-}
-
-
-/* ======================================
-   5. MEMBENTUK GRAF BERARAH BERBOBOT
-====================================== */
-
-/*
- Vertex:
- Nominal tabungan.
-
- Edge:
- Cara menabung.
-
- Bobot:
- Lama menabung dalam minggu.
-
- Jika edge melewati target custom,
- edge dipotong sampai nominal target.
-*/
-
-function buildGraph(target){
-
- const E=[];
+ const E = [];
 
  rows.forEach((r,i)=>{
 
   if(
-   !Number.isFinite(r.a)||
-   !Number.isFinite(r.b)||
-   !Number.isFinite(r.r)||
-   r.a<0||
-   r.b<=r.a||
-   r.r<=0
-  )return;
+   !Number.isFinite(r.a) ||
+   !Number.isFinite(r.b) ||
+   !Number.isFinite(r.r) ||
+   r.a < 0 ||
+   r.b <= r.a ||
+   r.r <= 0
+  ) return;
 
-  if(r.a>=target)return;
+  if(r.a >= target) return;
 
-  const end=Math.min(r.b,target);
+  const end = Math.min(r.b,target);
 
-  const weeks=Math.ceil((end-r.a)/r.r);
+  const weeks = Math.ceil((end-r.a)/r.r);
 
-  if(weeks<=0)return;
+  if(weeks <= 0) return;
 
   E.push({
    u:r.a,
@@ -755,8 +495,7 @@ function buildGraph(target){
 
  });
 
- // Mengumpulkan semua vertex
- const V=[
+ const V = [
   ...new Set([
    ...E.flatMap(e=>[e.u,e.v]),
    target
@@ -768,377 +507,183 @@ function buildGraph(target){
 }
 
 
-/* ======================================
-   6. MENCARI SEMUA KEMUNGKINAN JALUR
-====================================== */
+/* MENCARI PILIHAN MENABUNG */
 
-/*
- DFS (Depth First Search) digunakan
- untuk menelusuri seluruh jalur yang mungkin.
+function findBest(V,E,start,target,mode) {
 
- Karena setiap edge bergerak menuju nominal
- yang lebih besar, graf tidak memiliki siklus.
-*/
+ const dist = new Map();
+ const prev = new Map();
 
-function findPaths(V,E,start,target){
+ V.forEach(v=>dist.set(v,Infinity));
+ dist.set(start,0);
 
- const result=[];
- const adj=new Map();
+ const visited = new Set();
 
- V.forEach(v=>adj.set(v,[]));
+ while(true) {
 
- E.forEach((e,k)=>{
+  let u = null;
+  let best = Infinity;
 
-  adj.get(e.u).push(k);
+  V.forEach(v=>{
 
- });
+   if(!visited.has(v) && dist.get(v)<best) {
+    best = dist.get(v);
+    u = v;
+   }
 
- let stopped=false;
+  });
 
- function dfs(u,path,total){
+  if(u === null) break;
+  if(u === target) break;
 
-  if(result.length>=1000){
+  visited.add(u);
 
-   stopped=true;
-   return;
+  E.forEach((e,k)=>{
 
-  }
+   if(e.u !== u || visited.has(e.v)) return;
 
-  if(u===target){
+   const weight = mode === "fast" ? e.w : 1;
+   const next = dist.get(u)+weight;
 
-   result.push({
-    path:[...path],
-    total
-   });
+   if(next < dist.get(e.v)) {
+    dist.set(e.v,next);
+    prev.set(e.v,k);
+   }
 
-   return;
-
-  }
-
-  for(const k of adj.get(u)||[]){
-
-   const e=E[k];
-
-   path.push(k);
-
-   dfs(e.v,path,total+e.w);
-
-   path.pop();
-
-   if(stopped)return;
-
-  }
+  });
 
  }
 
- dfs(start,[],0);
+ if(dist.get(target) === Infinity) return null;
 
- result.sort((a,b)=>a.total-b.total);
+ const path = [];
+ let current = target;
 
- return {result,stopped};
+ while(current !== start) {
 
-}
+  const k = prev.get(current);
 
+  if(k === undefined) return null;
 
-/* ======================================
-   7. VISUALISASI GRAF
-====================================== */
+  path.unshift(k);
+  current = E[k].u;
 
-function drawGraph(V,E,start,target,fastPath=[],fewPath=[]){
+ }
 
- const gap=145;
- const pad=75;
- const base=210;
- const H=290;
- const W=pad*2+Math.max(0,V.length-1)*gap;
-
- const x=new Map();
-
- V.forEach((v,i)=>x.set(v,pad+i*gap));
-
- const fast=new Set(fastPath);
- const few=new Set(fewPath);
-
- let svg=`
- <svg width="${W}" height="${H}"
- viewBox="0 0 ${W} ${H}"
- role="img"
- aria-label="Graf jalur menabung">
-
- <defs>
-
-  <marker id="arrow"
-   viewBox="0 0 10 10"
-   refX="9" refY="5"
-   markerWidth="7" markerHeight="7"
-   orient="auto">
-   <path d="M0 0L10 5L0 10z"
-   fill="var(--mute)"/>
-  </marker>
-
-  <marker id="arrowFast"
-   viewBox="0 0 10 10"
-   refX="9" refY="5"
-   markerWidth="7" markerHeight="7"
-   orient="auto">
-   <path d="M0 0L10 5L0 10z"
-   fill="var(--acc)"/>
-  </marker>
-
-  <marker id="arrowFew"
-   viewBox="0 0 10 10"
-   refX="9" refY="5"
-   markerWidth="7" markerHeight="7"
-   orient="auto">
-   <path d="M0 0L10 5L0 10z"
-   fill="var(--amb)"/>
-  </marker>
-
- </defs>`;
-
- // Menggambar seluruh edge
-
- E.forEach((e,k)=>{
-
-  const x1=x.get(e.u);
-  const x2=x.get(e.v);
-
-  const isFast=fast.has(k);
-  const isFew=few.has(k);
-
-  const cls=isFast?"fast":isFew?"few":"";
-
-  const marker=isFast?"arrowFast":
-   isFew?"arrowFew":"arrow";
-
-  const curve=48+(k%3)*34;
-  const mid=(x1+x2)/2;
-  const y=base-curve;
-
-  svg+=`
-  <path
-   class="edge ${cls}"
-   d="M ${x1} ${base}
-   Q ${mid} ${y} ${x2-19} ${base}"
-   marker-end="url(#${marker})"/>
-
-  <text class="edge-label"
-   x="${mid}" y="${y-8}">
-   ${e.w} minggu
-  </text>`;
-
- });
-
- // Menggambar vertex
-
- V.forEach(v=>{
-
-  const cx=x.get(v);
-
-  const cls=v===start?"start":
-   v===target?"end":"";
-
-  svg+=`
-  <circle
-   class="node ${cls}"
-   cx="${cx}"
-   cy="${base}"
-   r="19"/>
-
-  <text class="node-value"
-   x="${cx}" y="${base+43}">
-   ${sh(v)}
-  </text>`;
-
- });
-
- svg+="</svg>";
-
- return svg;
+ return {
+  path,
+  distance:dist.get(target)
+ };
 
 }
 
 
-/* ======================================
-   8. PERHITUNGAN UTAMA
-====================================== */
+/* MENGHITUNG HASIL */
 
-function calc(){
+function calc() {
 
- const target=+$("tg").value;
+ const target = +$("tg").value;
 
- const namaImpian=$("namaImpian").value.trim()
-  ||"Impian Saya";
+ const namaImpian = $("namaImpian").value.trim()
+  || "Impian Saya";
 
- // Validasi target
+ if(!Number.isFinite(target) || target <= 0) {
 
- if(!Number.isFinite(target)||target<=0){
-
-  $("out").innerHTML=`
+  $("out").innerHTML = `
   <div class="box">
-   <p class="err">
-   Masukkan target menabung yang valid.
-   </p>
+   <p class="err">Masukkan target menabung yang valid.</p>
   </div>`;
 
   return;
 
  }
 
- // Membentuk graf
-
- const {V,E}=buildGraph(target);
-
- // Menampilkan bobot setiap edge
+ const {V,E} = buildData(target);
 
  rows.forEach((r,i)=>{
 
-  const cell=$("w"+i);
+  const cell = $("w"+i);
 
-  if(!cell)return;
+  if(!cell) return;
 
-  const edge=E.find(e=>e.originalIndex===i);
+  const edge = E.find(e=>e.originalIndex===i);
 
-  if(edge){
-
-   cell.textContent=edge.w+" minggu";
-   cell.className="";
-
-  }else{
-
-   cell.textContent="Tidak valid";
-   cell.className="err";
-
+  if(edge) {
+   cell.textContent = edge.w+" minggu";
+   cell.className = "";
+  } else {
+   cell.textContent = "Tidak valid";
+   cell.className = "err";
   }
 
  });
 
- // Vertex yang bisa dijadikan tabungan awal
+ const starts = V.filter(v=>v<target);
 
- const starts=V.filter(v=>v<target);
+ if(starts.length===0) {
 
- if(starts.length===0){
-
-  $("out").innerHTML=`
+  $("out").innerHTML = `
   <div class="box">
-   <p class="err">
-   Belum terdapat vertex awal yang valid.
-   </p>
+   <p class="err">Belum ada tabungan awal yang valid.</p>
   </div>`;
 
   return;
 
  }
 
- // Mempertahankan pilihan tabungan awal
- if(!starts.includes(selectedStart)){
-
-  selectedStart=starts[0];
-
+ if(!starts.includes(selectedStart)) {
+  selectedStart = starts[0];
  }
 
- $("st").innerHTML=starts.map(v=>`
-  <option value="${v}">
-   ${R(v)}
-  </option>
+ $("st").innerHTML = starts.map(v=>`
+  <option value="${v}">${R(v)}</option>
  `).join("");
 
- $("st").value=selectedStart;
+ $("st").value = selectedStart;
 
- const start=selectedStart;
+ const start = selectedStart;
 
- if(start>=target){
+ const fastResult = findBest(V,E,start,target,"fast");
+ const fewResult = findBest(V,E,start,target,"few");
 
-  $("out").innerHTML=`
-  <div class="box">
-   <p class="err">
-   Tabungan awal harus lebih kecil dari target.
-   </p>
-  </div>`;
+ let html = "";
 
-  return;
+ if(!fastResult) {
 
- }
-
-
-/* ======================================
-   9. PENCARIAN JALUR DENGAN DIJKSTRA
-====================================== */
-
- // Jalur tercepat berdasarkan bobot waktu
-
- const fastResult=dijkstra(
-  V,E,start,target,e=>e.w
- );
-
- // Jalur dengan jumlah edge paling sedikit
-
- const fewResult=dijkstra(
-  V,E,start,target,e=>1
- );
-
- let html="";
-
- // Jika tidak ada jalur
-
- if(!fastResult){
-
-  html=`
+  html = `
   <div class="box dream">
 
    <span class="pill">🎯 Impianmu</span>
 
-   <div class="dream-name">
-    ${esc(namaImpian)}
-   </div>
+   <div class="dream-name">${esc(namaImpian)}</div>
 
    <h2>${R(target)}</h2>
 
    <p class="err">
-   Belum ditemukan jalur dari ${R(start)}
-   menuju ${R(target)}.
+   Belum ditemukan cara menabung yang dapat
+   menghubungkan tabungan awal dengan target.
    </p>
 
    <p class="tip">
-   Tambahkan edge yang menghubungkan
-   vertex awal dengan vertex tujuan.
+   Silakan tambahkan atau ubah cara menabung.
    </p>
-
-  </div>
-
-  <div class="box">
-
-   <h2>Visualisasi Graf</h2>
-
-   <div class="graph">
-    ${drawGraph(V,E,start,target)}
-   </div>
 
   </div>`;
 
-  $("out").innerHTML=html;
-
+  $("out").innerHTML = html;
   return;
 
  }
 
+ const fast = fastResult.path;
+ const few = fewResult ? fewResult.path : [];
 
-/* ======================================
-   10. DATA HASIL PERHITUNGAN
-====================================== */
+ const weeks = fastResult.distance;
 
- const fast=fastResult.path;
- const few=fewResult.path;
+ const finishDate = new Date();
+ finishDate.setDate(finishDate.getDate()+weeks*7);
 
- const weeks=fastResult.distance;
-
- const finishDate=new Date();
-
- finishDate.setDate(
-  finishDate.getDate()+weeks*7
- );
-
- const dateText=finishDate.toLocaleDateString(
+ const dateText = finishDate.toLocaleDateString(
   "id-ID",
   {
    day:"numeric",
@@ -1147,45 +692,37 @@ function calc(){
   }
  );
 
- const sumPath=path=>
+ const sumPath = path =>
   path.reduce((sum,k)=>sum+E[k].w,0);
 
 
-/* ======================================
-   11. KARTU HASIL JALUR
-====================================== */
+ /* KARTU HASIL */
 
- function card(title,path,cls){
+ function card(title,path,cls) {
 
-  const total=sumPath(path);
+  const total = sumPath(path);
 
   return `
   <div class="box card ${cls}">
 
    <h2>${title}</h2>
 
-   <div class="big">
-    ${total} minggu
-   </div>
+   <div class="big">${total} minggu</div>
 
    <p class="tip">
-    ${path.length} edge atau langkah.
+   ${path.length} langkah menabung.
    </p>
 
    <ol>
 
    ${path.map(k=>`
     <li>
-     ${R(E[k].u)} →
-     ${R(E[k].v)}
-
+     ${R(E[k].u)} → ${R(E[k].v)}
      <br>
-
      <span class="tip">
       ${esc(E[k].n)}
-      | Bobot: ${E[k].w} minggu
+      | Setoran ${R(E[k].rate)}/minggu
      </span>
-
     </li>
    `).join("")}
 
@@ -1196,239 +733,90 @@ function calc(){
  }
 
 
-/* ======================================
-   12. IDENTITAS DAN HASIL IMPiAN
-====================================== */
+ /* IDENTITAS TARGET */
 
- html+=`
+ html += `
  <div class="box dream">
 
   <span class="pill">🎯 Target Impian</span>
 
-  <div class="dream-name">
-   ${esc(namaImpian)}
-  </div>
+  <div class="dream-name">${esc(namaImpian)}</div>
 
   <h2>${R(target)}</h2>
 
-  <p>
-   <b>Tabungan awal:</b> ${R(start)}
-  </p>
-
-  <p>
-   <b>Target tabungan:</b> ${R(target)}
-  </p>
-
-  <p>
-   <b>Jumlah vertex:</b> ${V.length}
-  </p>
-
-  <p>
-   <b>Jumlah edge:</b> ${E.length}
-  </p>
-
-  <p>
-   <b>Perkiraan waktu tercepat:</b>
-   ${weeks} minggu
-  </p>
-
-  <p>
-   <b>Perkiraan tanggal tercapai:</b>
-   ${dateText}
-  </p>
+  <p><b>Tabungan awal:</b> ${R(start)}</p>
+  <p><b>Target tabungan:</b> ${R(target)}</p>
+  <p><b>Perkiraan waktu:</b> ${weeks} minggu</p>
+  <p><b>Perkiraan tanggal tercapai:</b> ${dateText}</p>
 
  </div>`;
 
 
-/* ======================================
-   13. HASIL ANALISIS GRAF
-====================================== */
+ /* PILIHAN CARA MENABUNG */
 
- html+=`
- <div class="box">
-
-  <h2>3. Hasil Analisis Graf 📊</h2>
-
-  <p>
-   Graf yang terbentuk memiliki
-   <b>${V.length} vertex</b>
-   dan <b>${E.length} edge</b>.
-  </p>
-
-  <p>
-   Vertex awal adalah <b>${R(start)}</b>,
-   sedangkan vertex tujuan adalah
-   <b>${R(target)}</b>.
-  </p>
-
-  <p>
-   Algoritma Dijkstra digunakan untuk
-   mencari lintasan dengan total bobot minimum.
-  </p>
-
- </div>`;
-
-
-/* ======================================
-   14. HASIL JALUR TERCEPAT DAN TERSEDIKIT
-====================================== */
-
- html+=`
+ html += `
  <div class="two">
 
-  ${card("🚀 Jalur Tercepat (Dijkstra)",fast,"")}
+  ${card("🚀 Cara Menabung Tercepat",fast,"")}
 
-  ${card("🐢 Jalur dengan Edge Paling Sedikit",few,"s")}
+  ${fewResult
+   ? card("🌱 Cara dengan Langkah Paling Sedikit",few,"s")
+   : ""
+  }
 
  </div>`;
 
 
-/* ======================================
-   15. VISUALISASI GRAF
-====================================== */
+ /* PROGRESS DAN SARAN */
 
- html+=`
+ const progress = Math.min(
+  (start/target)*100,100
+ );
+
+ html += `
  <div class="box">
 
-  <h2>4. Visualisasi Graf 🗺️</h2>
+  <h2>📊 Ringkasan Target Menabung</h2>
 
-  <div class="legend">
+  <p><b>Target:</b> ${R(target)}</p>
+  <p><b>Tabungan awal:</b> ${R(start)}</p>
+  <p><b>Sisa target:</b> ${R(target-start)}</p>
 
-   <span>
-    <i class="dot"></i>
-    Vertex awal
-   </span>
-
-   <span>
-    <i class="dot target"></i>
-    Vertex tujuan
-   </span>
-
-   <span>
-    <i class="line"></i>
-    Jalur tercepat
-   </span>
-
-   <span>
-    <i class="line alt"></i>
-    Edge paling sedikit
-   </span>
-
-  </div>
-
-  <div class="graph">
-   ${drawGraph(V,E,start,target,fast,few)}
+  <div style="
+   height:15px;
+   background:var(--hi);
+   border-radius:20px;
+   overflow:hidden;
+   margin:15px 0;
+  ">
+   <div style="
+    height:100%;
+    width:${progress}%;
+    background:var(--amb);
+    border-radius:20px;
+   "></div>
   </div>
 
   <p class="tip">
-   Setiap lingkaran merupakan vertex,
-   setiap panah merupakan directed edge,
-   dan angka pada panah menunjukkan
-   bobot dalam minggu.
+   ${progress.toFixed(1)}% dari target sudah terkumpul.
+  </p>
+
+  <p style="margin-top:15px">
+   💡 Tetap konsisten menabung.
+   Dengan rencana yang tepat, impian
+   <b>${esc(namaImpian)}</b> bisa tercapai
+   dalam perkiraan ${weeks} minggu.
   </p>
 
  </div>`;
 
 
-/* ======================================
-   16. SEMUA JALUR YANG MUNGKIN
-====================================== */
-
- const paths=findPaths(V,E,start,target);
-
- html+=`
- <div class="box">
-
-  <h2>5. Semua Jalur yang Mungkin 🛤️</h2>
-
-  <p class="tip">
-   Ditemukan ${paths.result.length} jalur
-   yang ditampilkan.
-
-   ${paths.stopped?
-    "Pencarian dibatasi sampai 1.000 jalur.":
-    "Semua jalur yang ditemukan ditampilkan."
-   }
-  </p>
-
-  <ol>
-
-  ${paths.result.slice(0,10).map((p,i)=>`
-
-   <li class="result-path">
-
-    <b>Jalur ${i+1}</b>
-
-    <br>
-
-    Total bobot:
-    <b>${p.total} minggu</b>
-
-    <br>
-
-    ${R(start)}
-
-    ${p.path.map(k=>`
-     → ${R(E[k].v)}
-    `).join("")}
-
-   </li>
-
-  `).join("")}
-
-  </ol>
-
- </div>`;
-
-
-/* ======================================
-   17. KESIMPULAN TEORI GRAF
-====================================== */
-
- html+=`
- <div class="box">
-
-  <h2>6. Kesimpulan Teori Graf 📝</h2>
-
-  <p>
-   Berdasarkan graf yang terbentuk,
-   vertex awal adalah ${R(start)}
-   dan vertex tujuan adalah ${R(target)}.
-  </p>
-
-  <p>
-   Dengan algoritma Dijkstra,
-   diperoleh jalur dengan total bobot
-   terkecil sebesar <b>${weeks} minggu</b>.
-  </p>
-
-  <p>
-   Setiap vertex merepresentasikan nominal
-   tabungan, setiap edge merepresentasikan
-   cara menabung, dan bobot edge menunjukkan
-   waktu yang diperlukan.
-  </p>
-
-  <p>
-   Oleh karena itu, Teori Graf dapat digunakan
-   untuk membantu menentukan jalur menabung
-   yang paling efisien dalam mencapai impian:
-   <b>${esc(namaImpian)}</b>.
-  </p>
-
- </div>`;
-
-
- // Menampilkan seluruh hasil
-
- $("out").innerHTML=html;
+ $("out").innerHTML = html;
 
 }
 
 
-/* ======================================
-   18. MENJALANKAN APLIKASI
-====================================== */
+/* MENJALANKAN APLIKASI */
 
 table();
 calc();
